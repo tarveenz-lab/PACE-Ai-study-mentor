@@ -1,0 +1,10 @@
+{
+  "name": "PACE — AI Study Mentor",
+  "description": "Your preparation. Your pace. Your language. A multilingual, voice-first AI study mentor for NEET UG aspirants.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

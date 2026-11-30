@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F7F4;
+    color: #1A1D26;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phase 5: The Fold (locked Fold A / Classic brand board sprite windows & calm GPU micro-motion) */
+.fold-sprite-idle {
+  width: 656.41%;
+  height: 437.61%;
+  left: -170.09%;
+  top: -30.34%;
+}
+
+.fold-sprite-listening {
+  width: 679.65%;
+  height: 453.10%;
+  left: -177.88%;
+  top: -33.19%;
+}
+
+.fold-sprite-thinking {
+  width: 752.94%;
+  height: 501.96%;
+  left: -118.63%;
+  top: -198.04%;
+}
+
+.fold-sprite-speaking {
+  width: 717.76%;
+  height: 478.50%;
+  left: -309.81%;
+  top: -40.65%;
+}
+
+.fold-sprite-encouraging {
+  width: 775.76%;
+  height: 517.17%;
+  left: -12.12%;
+  top: -202.02%;
+}
+
+.fold-sprite-resting {
+  width: 1010.53%;
+  height: 673.68%;
+  left: -514.47%;
+  top: -457.89%;
+}
+
+@keyframes fold-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.02);
+  }
+}
+
+@keyframes fold-listen-lean {
+  0%, 100% {
+    transform: translate3d(0, -1.5px, 0) scale(1.045) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) scale(1.06) rotate(-0.5deg);
+  }
+}
+
+@keyframes fold-think-shift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.015) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.03) rotate(1.5deg);
+  }
+}
+
+@keyframes fold-speak-cadence {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.01);
+  }
+  35% {
+    transform: translate3d(0, -2px, 0) scale(1.038);
+  }
+  70% {
+    transform: translate3d(0, -0.5px, 0) scale(1.022);
+  }
+}
+
+@keyframes fold-encourage-lift {
+  0% {
+    transform: translate3d(0, 2px, 0) scale(0.98);
+  }
+  35% {
+    transform: translate3d(0, -3.5px, 0) scale(1.065);
+  }
+  75% {
+    transform: translate3d(0, -1px, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fold-motion-idle {
+    animation: fold-breathe 5.2s ease-in-out infinite;
+  }
+
+  .fold-motion-listening {
+    animation: fold-listen-lean 2.4s ease-in-out infinite;
+  }
+
+  .fold-motion-thinking {
+    animation: fold-think-shift 3.4s ease-in-out infinite;
+  }
+
+  .fold-motion-speaking {
+    animation: fold-speak-cadence 1.35s ease-in-out infinite;
+  }
+
+  .fold-motion-encouraging {
+    animation: fold-encourage-lift 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+
+  .fold-seamless-listening {
+    animation: fold-breathe 2.2s ease-in-out infinite;
+  }
+
+  .fold-seamless-thinking {
+    animation: fold-breathe 3.6s ease-in-out infinite;
+  }
+
+  .mentor-sheet-enter {
+    animation: mentor-sheet-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .mentor-sheet-exit {
+    animation: mentor-sheet-lower 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .mentor-bar-enter {
+    animation: mentor-bar-settle 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+.fold-seamless-mask {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.85) 76%, transparent 98%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, 0.85) 76%, transparent 98%);
+}
+
+@keyframes mentor-sheet-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mentor-sheet-lower {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+@keyframes mentor-bar-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+
